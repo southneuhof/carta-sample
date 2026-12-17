@@ -1,0 +1,35 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "include": [
+    "env.d.ts",
+    "src/**/*",
+    "src/**/*.vue"
+  ],
+  "exclude": [
+    "src/**/__tests__/*",
+    "../../packages/loom/src/**/__tests__/*",
+    "../../packages/loom/src/**/__type-tests__/**/*"
+  ],
+  "compilerOptions": {
+    "strictNullChecks": true,
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ]
+    },
+    "module": "esnext",
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "target": "es2017"
+  },
+  "vueCompilerOptions": {
+    "strictTemplates": true,
+    "dataAttributes": ["data-*"],
+    "checkUnknownProps": true,
+    "checkUnknownEvents": false,
+    "checkUnknownDirectives": false,
+    "checkUnknownComponents": true,
+    "checkUnknownSlots": true,
+    "checkUnknownAttributes": false
+  }
+}

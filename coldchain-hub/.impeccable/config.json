@@ -1,0 +1,35 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "bounce-easing",
+        "value": "cubic-bezier(0.42, 1.67, 0.21, 0.90)",
+        "files": [
+          "packages/loom-m3/src/styles/motion.css"
+        ],
+        "createdAt": "2026-11-28T15:22:45.548Z",
+        "reason": "Loom M3 design plan: fast-spatial specifies crisp spring overshoot for button press and shape morphs."
+      },
+      {
+        "rule": "bounce-easing",
+        "value": "cubic-bezier(0.38, 1.21, 0.22, 1.00)",
+        "files": [
+          "packages/loom-m3/src/styles/motion.css"
+        ],
+        "createdAt": "2026-11-28T15:22:45.559Z",
+        "reason": "Loom M3 design plan: default-spatial specifies balanced spring overshoot for dialogs, menus, and related transitions."
+      },
+      {
+        "rule": "bounce-easing",
+        "value": "cubic-bezier(0.39, 1.29, 0.35, 0.98)",
+        "files": [
+          "packages/loom-m3/src/styles/motion.css"
+        ],
+        "createdAt": "2026-11-28T15:22:45.570Z",
+        "reason": "Loom M3 design plan: slow-spatial specifies a gentle spring settle for full-screen dialogs and navigation."
+      }
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "@southneuhof/carta-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "reference": "pnpm --filter @southneuhof/api contract:build && node reference.mjs",
+    "dev": "pnpm run reference && astro dev",
+    "build": "pnpm run reference && astro build",
+    "preview": "astro preview",
+    "type-check": "pnpm run reference && astro check"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "5.0.6",
+    "@astrojs/sitemap": "3.7.6",
+    "@astrojs/vue": "6.0.1",
+    "@southneuhof/loom-m3-astro": "0.1.0",
+    "@southneuhof/loom-m3-docs-kit": "file:vendor/southneuhof-loom-m3-docs-kit-0.1.2.tgz",
+    "astro": "6.4.8",
+    "vue": "^3.5.39"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@tailwindcss/postcss": "4.3.5",
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.2"
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Carta API"
+  short_description: "Build Carta API routes, scopes, schemas, and storage"
+  default_prompt: "Use $carta-api when adding or changing Carta backend file routes, scopes, entities, or services."

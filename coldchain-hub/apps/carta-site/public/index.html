@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" data-shot="0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <style media="(prefers-reduced-motion: no-preference)">@view-transition { navigation: auto; }</style>
+    <meta name="theme-color" content="#522f4c" />
+    <title>Carta — Build systems in TypeScript</title>
+    <meta
+      name="description"
+      content="Build systems, portals, forms and reports with Carta, a TypeScript framework for Vue, Hono and PostgreSQL."
+    />
+    <link rel="icon" type="image/svg+xml" href="assets/carta-mark.svg?v=iris1" />
+    <link rel="preload" href="assets/google-sans-flex-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/google-sans-code-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="site.css?v=iris1" />
+    <script src="art.js?v=iris1" defer></script>
+    <script src="site.js?v=iris1" defer></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="./" aria-label="Carta home">Carta</a>
+      <nav aria-label="Project">
+        <a href="/docs/">Docs</a>
+        <a href="https://github.com/southneuhof/carta" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </header>
+
+    <main>
+      <canvas aria-hidden="true"></canvas>
+      <div class="intro">
+        <h1 aria-label="Build systems, portals, forms and reports">
+          <span aria-hidden="true">Build</span>
+          <span class="word" aria-hidden="true">Systems<span class="dot">.</span></span>
+        </h1>
+        <p>A TypeScript framework for business applications.</p>
+        <div class="action">
+          <button class="command" aria-label="Copy command, npx create-carta-app my-app">
+            <span class="prompt" aria-hidden="true">$</span>
+            <code>npx <strong>create-carta-app</strong> my-app</code>
+            <svg class="command-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path class="caret" d="M12 4v16" />
+              <g class="copy">
+                <path d="M15 5V4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h1" />
+                <rect x="9" y="8" width="12" height="14" rx="2" />
+              </g>
+              <path class="check" d="m4 12 5 5L20 6" />
+            </svg>
+          </button>
+          <div role="status"></div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+.astro/
+.wrangler/
+src/content/docs/reference/loom.md
+src/content/docs/reference/spool.md
+src/content/docs/reference/sprindle.md
+src/content/docs/reference/endpoints.md

@@ -1,0 +1,48 @@
+---
+title: Users example
+description: Trace the Users list to its API permission and status filter.
+---
+The starter's Users list requires `list-users`. This example uses the optional role-based access control template.
+
+[Ask your agent to trace the request](/docs/agents/#example-review), then compare its findings with these files.
+
+## Page
+
+The Vue page passes the Users resource to `ListView`. The resource sets the columns and loads the records.
+
+```vue
+<script setup lang="ts">
+import { ListView } from '@southneuhof/loom'
+import { users as resource } from './users.resource'
+</script>
+
+<template>
+  <div>
+    <ListView :resource="resource" title="Users" />
+  </div>
+</template>
+```
+
+## Resource
+
+In `users.resource.ts`, the list calls `/users/list` through the generated client. You can sort by name or email.
+
+```ts
+load: api.collection('/users/list'),
+```
+
+## API route
+
+The Sprindle route checks `list-users` with the starter's `requirePermission` helper. It also accepts a status filter.
+
+```ts
+import { list } from '@southneuhof/sprindle'
+import { requirePermission } from '../../../../identity'
+import { userStatusCodeSchema } from '../schema'
+
+export const GET = list({ ...requirePermission('list-users'), query: { enumFilters: { statusCode: userStatusCodeSchema.options } } })
+```
+
+## Response
+
+Loom displays the records in `data` and uses `meta.total` for pagination. See the [HTTP protocol](/docs/http/).

@@ -1,0 +1,72 @@
+---
+title: Your first module
+description: Build a product catalog with your agent and check duplicate codes and editor access.
+---
+import ProductCatalog from '../../components/ProductCatalog.vue'
+
+Build a searchable product catalog with your agent. Editors can add and edit products. Viewers can read them. Each product has a name and a unique stock keeping unit (SKU).
+
+[Set up Carta](/docs/) first. Use local development and test databases. The agent will run migrations and seed both databases.
+
+## Design the catalog
+
+Open the project root in your agent.
+
+```text
+Use $carta-design to design a Products module.
+Each product has a name and a unique SKU.
+Catalog editors can list, view, create, and edit products.
+Viewers can list and view products. Exclude deletion.
+Use this project's access model. Explain how it enforces each rule.
+Show the SKU and name in a searchable list.
+Write plans/products/design.md and stop for review.
+```
+
+Open `plans/products/design.md`. Look for `Design: Draft` and `Implementation: Not started`. Check who can save a product and how the API handles duplicate codes.
+
+## Duplicate SKUs
+
+In this catalog, `A-100` and `a-100` identify the same product. Add that rule to the design.
+
+```text
+Treat SKUs as case-insensitive. If a SKU is already in use,
+show an error on the SKU field. Keep the original product
+unchanged. Update the draft and show me the revised rules.
+```
+
+Check that the rule covers both new products and edits.
+
+## Try the catalog
+
+Enter a product name and try `a-100`. Change the SKU to `A-102`, select **Add product**, then switch to **Viewer**. Reload the page to reset the example.
+
+<ProductCatalog client:load />
+
+This demo runs in your browser. Your API must enforce access and [prevent duplicate writes](/docs/sprindle/overview/) even when two editors save at once.
+
+## Approve and build
+
+Once you agree with the design, send this prompt.
+
+```text
+I approve plans/products/design.md.
+Use $carta-build-module to implement it.
+Check duplicate SKUs and access for viewers.
+Show me the Products page and report any checks you
+could not run.
+```
+
+The agent marks the implementation `In progress` and creates the table, migration, [Sprindle routes](/docs/sprindle/), and permissions. It runs `pnpm module:sync --generate products` to update the local databases and generate web types. It then connects the [Loom resource](/docs/loom/) to the pages and navigation.
+
+## Verify the catalog
+
+Have the agent run these checks against your app.
+
+| Action | Expected result |
+|---|---|
+| Create `A-100` as an editor, then search for it. | The list shows the saved product. |
+| Try to create `a-100`. | The SKU field shows an error. The original product stays unchanged. |
+| Open the list and a product as a viewer. | Both pages open in read-only mode. |
+| Send a valid write request as a viewer. | The API refuses the write. The stored product stays unchanged. |
+
+Review the `pnpm verify:module` results and the `pnpm verify:ui` browser report. Ask which checks failed or could not run. The agent marks `Implementation: Current` only after the code and browser checks pass.

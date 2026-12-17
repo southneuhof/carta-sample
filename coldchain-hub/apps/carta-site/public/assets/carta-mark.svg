@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="#36103f">
+  <title>Carta</title>
+  <style>@media (prefers-color-scheme: dark) { path { fill: #f5d5d2 } }</style>
+  <path d="M2 58V49C2 22 23 0 51 0C76 0 96 17 99 41H74C71 30 63 23 51 23C37 23 26 34 26 49V58Z"/>
+  <path d="M0 100C0 78 12 63 30 63C51 63 86 88 93 100Z"/>
+</svg>

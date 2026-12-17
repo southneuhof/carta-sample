@@ -1,0 +1,41 @@
+@import "@southneuhof/loom-m3-docs-kit/theme.css";
+@source "../../node_modules/@southneuhof/loom-m3-astro/components";
+
+.docs-brand.carta-brand {
+  gap: .29em;
+  font-size: 1.55rem;
+  letter-spacing: -.04em;
+  color: #36103f;
+}
+.dark .carta-brand { color: #f5d5d2; }
+.carta-brand::before {
+  content: "";
+  width: .96em;
+  height: .96em;
+  background: currentColor;
+  mask: url("/assets/carta-mark.svg") center / contain no-repeat;
+}
+
+.entry-point > h2 { margin-block-start: 2.5rem; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 600; overflow-wrap: anywhere; }
+.exports > h3 { font-size: 1.25rem; font-weight: 600; }
+.entry-point:not(:has(.symbol:not([hidden]))), .exports:not(:has(.symbol:not([hidden]))) { display: none; }
+.exports { margin-top: 1rem; }
+.symbol-filter:not([hidden]) { display: grid; gap: .4rem; font-weight: 550; }
+.symbol-filter input { padding: .5rem .75rem; border: 1px solid var(--md-sys-color-outline); border-radius: .65rem; font-weight: 400; }
+.symbol:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .75rem;
+  margin-block-start: .25rem;
+  padding-block: .45rem;
+  align-items: start;
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  overflow-wrap: anywhere;
+  font-size: .9rem;
+}
+.symbol a { color: var(--md-sys-color-primary); }
+.symbol summary { cursor: pointer; }
+.symbol pre { margin-block: .5rem; white-space: pre-wrap; font-size: .85rem; background: var(--md-sys-color-surface-container-low); border-radius: .65rem; padding: .75rem; }
+.symbol pre code { font-size: inherit; background: none; padding: 0; }
+.symbol-filter output { color: var(--md-sys-color-on-surface-variant); font-size: .9rem; font-weight: 400; }
+.docs-reading:has(.symbol-filter output:not(:empty)) .docs-reading-toc { display: none; }

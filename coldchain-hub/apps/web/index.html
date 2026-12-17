@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Carta</title>
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="icon" type="image/svg+xml" href="/carta.svg" sizes="any" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="msapplication-TileColor" content="#da532c">
+    <meta name="theme-color" content="#ffffff">
+    <script>
+      try {
+        if (JSON.parse(localStorage.getItem('colorPreference')) === 'dark') {
+          document.documentElement.classList.replace('light', 'dark')
+        }
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="/src/assets/startup.css" />
+  </head>
+  <body>
+    <div id="app">
+      <div data-app-loading role="progressbar" aria-label="Loading">
+        <svg data-slot="loading-indicator-shape" width="48" height="48" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">
+          <path d="M24 4C29 4 28 13 33 15C38 17 44 19 44 24C44 29 35 28 33 33C31 38 29 44 24 44C19 44 20 35 15 33C10 31 4 29 4 24C4 19 13 20 15 15C17 10 19 4 24 4Z" />
+        </svg>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

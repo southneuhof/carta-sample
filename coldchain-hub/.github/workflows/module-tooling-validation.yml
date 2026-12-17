@@ -1,0 +1,72 @@
+name: Module Tooling Validation
+
+on:
+  pull_request:
+    paths:
+      - '.agents/skills/**'
+      - 'scripts/**'
+      - 'package.json'
+      - 'pnpm-workspace.yaml'
+      - 'pnpm-lock.yaml'
+      - 'turbo.json'
+      - 'apps/api/package.json'
+      - 'apps/web/package.json'
+      - 'apps/api/scripts/test-target.mjs'
+      - 'apps/api/src/storage/s3.ts'
+      - 'apps/api/src/identity.ts'
+      - 'apps/api/scripts/seed.ts'
+      - 'apps/web/src/manifest/index.ts'
+      - 'packages/sprindle/**'
+      - '.github/workflows/module-tooling-validation.yml'
+  push:
+    paths:
+      - '.agents/skills/**'
+      - 'scripts/**'
+      - 'package.json'
+      - 'pnpm-workspace.yaml'
+      - 'pnpm-lock.yaml'
+      - 'turbo.json'
+      - 'apps/api/package.json'
+      - 'apps/web/package.json'
+      - 'apps/api/scripts/test-target.mjs'
+      - 'apps/api/src/storage/s3.ts'
+      - 'apps/api/src/identity.ts'
+      - 'apps/api/scripts/seed.ts'
+      - 'apps/web/src/manifest/index.ts'
+      - 'packages/sprindle/**'
+      - '.github/workflows/module-tooling-validation.yml'
+
+env:
+  PNPM_CONFIG_VERIFY_DEPS_BEFORE_RUN: "false"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: module-tooling-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.1.0
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+      - name: Install workspace dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Check Python prerequisite
+        run: python3 --version
+      - name: Test module skills and helpers
+        run: pnpm run test:module-tooling

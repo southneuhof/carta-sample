@@ -1,0 +1,65 @@
+---
+import type { GetStaticPaths } from 'astro'
+import { getCollection, render } from 'astro:content'
+import DocsLayout from '@southneuhof/loom-m3-docs-kit/DocsLayout.astro'
+import DocsArticle from '@southneuhof/loom-m3-docs-kit/DocsArticle.astro'
+import { docsNavigation } from '../../navigation'
+import '../../styles/docs.css'
+
+export const getStaticPaths = (async () => {
+  const docs = await getCollection('docs')
+  const titles = Object.fromEntries(docs.map(({ id, data }) => [id, data.title]))
+  const { navigation, pages } = docsNavigation(titles)
+  return docs.map(entry => {
+    const guide = entry.id === 'start' ? undefined : entry.id
+    const index = pages.findIndex(page => page.id === entry.id)
+    if (index < 0) throw new Error(`Missing navigation entry: ${entry.id}`)
+    return {
+      params: { guide },
+      props: { entry, navigation, pageTitle: pages[index].title, previous: pages[index - 1], next: pages[index + 1] },
+    }
+  })
+}) satisfies GetStaticPaths
+
+const { entry, navigation, pageTitle, previous, next } = Astro.props
+const { title, description } = entry.data
+const { Content, headings } = await render(entry)
+const outline = headings.filter(heading => heading.depth === 2)
+  .map(heading => ({ ...heading, text: heading.text.replace('@southneuhof/', '') }))
+---
+
+<DocsLayout
+  siteName="Carta"
+  themeKey="carta-docs-theme"
+  favicon="/assets/carta-mark.svg"
+  title={pageTitle}
+  description={description}
+  navigation={navigation}
+>
+  <div slot="brand" class="docs-brand-row">
+    <a class="docs-brand carta-brand m3-focus-ring" href="/" data-astro-reload aria-label="Carta home">Carta</a>
+  </div>
+  <DocsArticle title={title} headings={outline} previous={previous} next={next}>
+    <Content />
+    {pageTitle !== title && <span hidden data-pagefind-meta="title">{pageTitle}</span>}
+  </DocsArticle>
+</DocsLayout>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const filter = document.querySelector<HTMLLabelElement>('.symbol-filter')
+    if (!filter) return
+    filter.hidden = false
+    const input = filter.querySelector('input')!
+    const symbols = document.querySelectorAll<HTMLElement>('[data-export]')
+    input.addEventListener('input', () => {
+      const query = input.value.trim().toLowerCase()
+      let found = 0
+      for (const symbol of symbols) {
+        symbol.hidden = !symbol.dataset.export!.toLowerCase().includes(query)
+        if (!symbol.hidden) found++
+      }
+      filter.querySelector('output')!.textContent = query ? (found === 1 ? '1 match' : `${found} matches`) : ''
+    })
+  })
+</script>
