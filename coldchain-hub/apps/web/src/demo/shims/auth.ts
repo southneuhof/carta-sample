@@ -17,14 +17,18 @@ export function getDemoPersonaEmail(): string {
 export function setDemoPersonaEmail(email: string) {
   try {
     localStorage.setItem(PERSONA_STORAGE_KEY, email)
-  } catch {}
+  } catch (error) {
+    console.warn('Unable to save demo persona:', error)
+  }
   invalidateIdentityCache()
 }
 
 export function clearDemoPersonaEmail() {
   try {
     localStorage.removeItem(PERSONA_STORAGE_KEY)
-  } catch {}
+  } catch (error) {
+    console.warn('Unable to clear demo persona:', error)
+  }
   invalidateIdentityCache()
 }
 

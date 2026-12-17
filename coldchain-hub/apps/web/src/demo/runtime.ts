@@ -40,11 +40,7 @@ function installFetchBridge() {
       new Headers(init.headers).forEach((v, k) => headers.set(k, v))
     }
     const method = (init?.method ?? incoming.method).toUpperCase()
-    const body = method === 'GET' || method === 'HEAD'
-      ? undefined
-      : init?.body !== undefined
-        ? init.body
-        : await incoming.clone().arrayBuffer()
+    const body = method === 'GET' || method === 'HEAD' ? undefined : init?.body !== undefined ? init.body : await incoming.clone().arrayBuffer()
 
     const forwarded = new Request(incoming.url, { method, headers, body })
     return app.fetch(forwarded)
@@ -71,13 +67,9 @@ async function applyMigrationsAndSeed() {
 async function ensureSeeded() {
   const client = getPgliteClient()
   await client.waitReady
-  const metaCheck = await client.query<{ exists: boolean }>(
-    `select exists (select 1 from pg_tables where schemaname = 'public' and tablename = '_carta_demo_meta') as exists`,
-  )
+  const metaCheck = await client.query<{ exists: boolean }>(`select exists (select 1 from pg_tables where schemaname = 'public' and tablename = '_carta_demo_meta') as exists`)
   if (metaCheck.rows[0]?.exists) {
-    const version = await client.query<{ value: string }>(
-      `select value from _carta_demo_meta where key = 'seed_version' limit 1`,
-    )
+    const version = await client.query<{ value: string }>(`select value from _carta_demo_meta where key = 'seed_version' limit 1`)
     if (version.rows[0]?.value === DEMO_SEED_VERSION) return
   }
   await client.exec(`

@@ -1,6 +1,7 @@
 {
   "extends": "./tsconfig.app.json",
   "exclude": [
+    "src/demo",
     "../../packages/loom/src/**/__tests__/*",
     "../../packages/loom/src/**/__type-tests__/**/*"
   ],

@@ -52,7 +52,14 @@ const aliasApiDb: Plugin = {
       if (source === '../src/db' || source === './db' || source === '../../db' || source === '../../../db' || source === '../../../../db' || source === '../../../../../db') {
         return demoDbPath
       }
-      if (source === './auth/auth' || source === '../auth/auth' || source === '../../auth/auth' || source === '../../../auth/auth' || source === '../../../../auth/auth' || source === '../src/routes/auth/auth') {
+      if (
+        source === './auth/auth' ||
+        source === '../auth/auth' ||
+        source === '../../auth/auth' ||
+        source === '../../../auth/auth' ||
+        source === '../../../../auth/auth' ||
+        source === '../src/routes/auth/auth'
+      ) {
         return demoAuthPath
       }
     }
@@ -65,11 +72,13 @@ const aliasApiDb: Plugin = {
 export default defineConfig(async () => {
   const routePlugin = VueRouter(
     fileRouteOptions(
-      (await runnerImport<typeof import('./src/manifest')>('./src/manifest/index.ts', {
-        root: fileURLToPath(new URL('.', import.meta.url)),
-        configFile: false,
-      })).module.navigation,
-    ),
+      (
+        await runnerImport<typeof import('./src/manifest')>('./src/manifest/index.ts', {
+          root: fileURLToPath(new URL('.', import.meta.url)),
+          configFile: false,
+        })
+      ).module.navigation
+    )
   )
 
   return {

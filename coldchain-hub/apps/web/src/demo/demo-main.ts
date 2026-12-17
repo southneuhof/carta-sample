@@ -18,12 +18,11 @@ router.afterEach(readiness.settle)
 router.onError(readiness.fail)
 
 async function start() {
-  const landedOnRoot = globalThis.location.pathname === '/'
   await bootDemo()
   app.use(createPinia())
   let authenticated: Promise<NavigationGuard> | undefined
   router.beforeEach(async (to) => {
-    if (to.path === '/auth/login') return '/facility/refrigeration-units'
+    if (to.path === '/auth/login') return '/dashboard'
     authenticated ??= import('../framework/authenticated').then(({ installAuthenticatedApp }) => installAuthenticatedApp(app, router, readiness))
     await authenticated
   })
@@ -37,8 +36,8 @@ async function start() {
   }
 
   await router.isReady()
-  if ((landedOnRoot && router.currentRoute.value.path === '/dashboard') || router.currentRoute.value.path === '/auth/login') {
-    await router.replace('/facility/refrigeration-units')
+  if (router.currentRoute.value.path === '/auth/login') {
+    await router.replace('/dashboard')
   }
   app.mount('#app')
 }

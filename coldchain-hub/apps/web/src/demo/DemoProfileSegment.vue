@@ -3,19 +3,7 @@ import { computed, ref } from 'vue'
 import { useColorPreference } from '@/stores/colorpreference'
 import { identity } from '@/framework/identity'
 import { Icon } from '@southneuhof/loom'
-import {
-  Button,
-  Menu,
-  MenuContent,
-  MenuItem,
-  MenuRadioGroup,
-  MenuRadioItem,
-  MenuSeparator,
-  MenuSub,
-  MenuSubContent,
-  MenuSubTrigger,
-  MenuTrigger,
-} from '@southneuhof/loom-m3-vue'
+import { Button, Menu, MenuContent, MenuItem, MenuRadioGroup, MenuRadioItem, MenuSeparator, MenuSub, MenuSubContent, MenuSubTrigger, MenuTrigger } from '@southneuhof/loom-m3-vue'
 import { DEMO_ACCOUNTS, demoSwitchPersona } from './runtime'
 
 const profileData = computed(() => identity.value?.user)
@@ -71,12 +59,7 @@ function openDemos() {
         </MenuSubTrigger>
         <MenuSubContent>
           <MenuRadioGroup :model-value="activeEmail" @update:model-value="switchAccount">
-            <MenuRadioItem
-              v-for="account in DEMO_ACCOUNTS"
-              :key="account.email"
-              :value="account.email"
-              :disabled="switching"
-            >
+            <MenuRadioItem v-for="account in DEMO_ACCOUNTS" :key="account.email" :value="account.email" :disabled="switching">
               <span class="flex flex-col leading-tight">
                 <span>{{ account.name }}</span>
                 <span class="text-xs text-on-surface-variant">{{ account.role }}</span>

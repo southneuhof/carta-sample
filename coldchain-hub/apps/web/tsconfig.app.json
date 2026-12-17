@@ -7,6 +7,7 @@
   ],
   "exclude": [
     "src/**/__tests__/*",
+    "src/demo",
     "../../packages/loom/src/**/__tests__/*",
     "../../packages/loom/src/**/__type-tests__/**/*"
   ],
