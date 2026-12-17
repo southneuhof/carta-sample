@@ -4,23 +4,23 @@ import migration1 from '../../../api/drizzle/20260916184805_normalize-user-statu
 import migration2 from '../../../api/drizzle/20261216221805_coldchain_hub/migration.sql?raw'
 import { app } from '../../../api/src/app'
 import { seedDatabase } from '../../../api/scripts/seed'
-import { clearDemoPersonaEmail, setDemoPersonaEmail } from './shims/auth'
+import { setDemoPersonaEmail } from './shims/auth'
 import { closeDb, getPgliteClient } from './shims/db'
 
 const DEMO_SEED_VERSION = 'v2'
 const MIGRATIONS = [migration0, migration1, migration2]
 
 export interface DemoAccount {
-  label: string
+  name: string
   role: string
   email: string
 }
 
 export const DEMO_ACCOUNTS: DemoAccount[] = [
-  { label: 'Admin', role: 'Administrator', email: 'admin@example.com' },
-  { label: 'Diego', role: 'Facility Technician', email: 'diego.ramos@coldchain.local' },
-  { label: 'Maya', role: 'Compliance Inspector', email: 'maya.chen@coldchain.local' },
-  { label: 'Priya', role: 'Response Coordinator', email: 'priya.patel@coldchain.local' },
+  { name: 'Carta Administrator', role: 'Administrator', email: 'admin@example.com' },
+  { name: 'Diego Ramos', role: 'Facility Technician', email: 'diego.ramos@coldchain.local' },
+  { name: 'Maya Chen', role: 'Compliance Inspector', email: 'maya.chen@coldchain.local' },
+  { name: 'Priya Patel', role: 'Response Coordinator', email: 'priya.patel@coldchain.local' },
 ]
 
 let fetchInstalled = false
@@ -100,29 +100,6 @@ async function ensureSeeded() {
 
 export async function demoSwitchPersona(email: string) {
   setDemoPersonaEmail(email)
-  await closeDb()
-}
-
-export async function demoReset() {
-  const client = getPgliteClient()
-  await client.waitReady
-  clearDemoPersonaEmail()
-  await client.exec(`
-    do $$
-    declare
-      table_name text;
-      enum_name text;
-    begin
-      for table_name in (select tablename from pg_tables where schemaname = 'public') loop
-        execute format('drop table if exists public.%I cascade', table_name);
-      end loop;
-      for enum_name in (select typname from pg_type where typnamespace = 'public'::regnamespace and typtype = 'e') loop
-        execute format('drop type if exists public.%I cascade', enum_name);
-      end loop;
-    end $$;
-    drop schema if exists drizzle cascade;
-  `)
-  await applyMigrationsAndSeed()
   await closeDb()
 }
 

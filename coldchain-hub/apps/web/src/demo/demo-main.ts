@@ -5,7 +5,6 @@ import type { NavigationGuard } from 'vue-router'
 import { createPageReadiness } from '@southneuhof/loom'
 import App from '../App.vue'
 import router from '../router'
-import DemoBar from './DemoBar.vue'
 import { bootDemo } from './runtime'
 import '../assets/main.css'
 import 'vue-sonner/style.css'
@@ -42,11 +41,6 @@ async function start() {
     await router.replace('/facility/refrigeration-units')
   }
   app.mount('#app')
-
-  const overlay = document.createElement('div')
-  overlay.id = 'carta-demo-controls'
-  document.body.appendChild(overlay)
-  createApp(DemoBar).mount(overlay)
 }
 
 if (document.readyState === 'loading') {

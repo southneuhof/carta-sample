@@ -26,6 +26,8 @@ const swapMainEntry: Plugin = {
 
 const mainTsPath = fileURLToPath(new URL('./src/main.ts', import.meta.url))
 const demoMainPath = fileURLToPath(new URL('./src/demo/demo-main.ts', import.meta.url))
+const profileSegmentPath = fileURLToPath(new URL('./src/components/navigations/layouts/ProfileSegment.vue', import.meta.url))
+const demoProfileSegmentPath = fileURLToPath(new URL('./src/demo/DemoProfileSegment.vue', import.meta.url))
 const apiDbPath = fileURLToPath(new URL('../api/src/db.ts', import.meta.url))
 const demoDbPath = fileURLToPath(new URL('./src/demo/shims/db.ts', import.meta.url))
 const apiAuthPath = fileURLToPath(new URL('../api/src/routes/auth/auth.ts', import.meta.url))
@@ -36,6 +38,9 @@ const aliasApiDb: Plugin = {
   enforce: 'pre',
   resolveId(source, importer) {
     if (source === '/src/main.ts' || source === mainTsPath) return demoMainPath
+    if (source === profileSegmentPath || source.endsWith('/ProfileSegment.vue') || source === './ProfileSegment.vue') {
+      return demoProfileSegmentPath
+    }
     if (!importer) return null
     if (source === 'drizzle-orm') return fileURLToPath(new URL('../api/node_modules/drizzle-orm/index.js', import.meta.url))
     if (source === 'drizzle-orm/pglite') return fileURLToPath(new URL('../api/node_modules/drizzle-orm/pglite/index.js', import.meta.url))
