@@ -1,0 +1,4 @@
+interface:
+  display_name: "Carta Forms"
+  short_description: "Build Carta resource forms, relations, and file inputs"
+  default_prompt: "Use $carta-forms to add or repair a resource form in this repository."

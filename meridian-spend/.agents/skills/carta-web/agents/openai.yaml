@@ -1,0 +1,4 @@
+interface:
+  display_name: "Carta Web"
+  short_description: "Build Carta web pages, Loom views, filters, and M3 UI"
+  default_prompt: "Use $carta-web to check framework components, route scope, and visible UI."

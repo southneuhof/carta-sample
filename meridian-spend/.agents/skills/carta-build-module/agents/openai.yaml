@@ -1,0 +1,4 @@
+interface:
+  display_name: "Carta Build Module"
+  short_description: "Implement, extend, or review a Carta module"
+  default_prompt: "Use $carta-build-module for this module task, reusing its current contract and approval."

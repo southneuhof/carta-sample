@@ -1,0 +1,4 @@
+interface:
+  display_name: "Carta Design"
+  short_description: "Survey modules, define designs, glossary terms, and ADRs"
+  default_prompt: "Use $carta-design to survey this module and prepare a design, glossary update, or ADR only when required."

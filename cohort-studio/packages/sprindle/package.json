@@ -1,0 +1,49 @@
+{
+  "name": "@southneuhof/sprindle",
+  "private": false,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "File-based Hono routes and PostgreSQL resources.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/southneuhof/sprindle.git"
+  },
+  "files": ["dist", "tooling"],
+  "bin": {
+    "sprindle-routes-build": "./tooling/build.mjs",
+    "sprindle-routes-dev": "./tooling/dev.mjs"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./entity": "./src/entity.ts",
+    "./pg": "./src/pg.ts",
+    "./hono": "./src/hono.ts",
+    "./tooling": "./src/tooling.ts"
+  },
+  "publishConfig": {
+    "exports": {
+      ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+      "./entity": { "types": "./dist/entity.d.ts", "default": "./dist/entity.js" },
+      "./pg": { "types": "./dist/pg.d.ts", "default": "./dist/pg.js" },
+      "./hono": { "types": "./dist/hono.d.ts", "default": "./dist/hono.js" },
+      "./tooling": { "types": "./dist/tooling.d.ts", "default": "./dist/tooling.js" }
+    }
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "type-check": "tsc -p tsconfig.json --noEmit --singleThreaded",
+    "lint": "oxlint src tooling",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "drizzle-orm": "1.0.0-rc.4",
+    "hono": "^4.12.27",
+    "zod": "^4.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "oxlint": "1.79.0",
+    "typescript": "7.0.2",
+    "vitest": "^2.1.9"
+  }
+}

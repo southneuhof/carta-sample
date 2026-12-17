@@ -1,0 +1,103 @@
+name: Backend Validation
+
+on:
+  pull_request:
+    paths:
+      - 'packages/sprindle/**'
+      - 'apps/api/**'
+      - 'pnpm-workspace.yaml'
+      - 'pnpm-lock.yaml'
+      - 'tsconfig.base.json'
+      - 'turbo.json'
+      - '.github/workflows/backend-validation.yml'
+  push:
+    paths:
+      - 'packages/sprindle/**'
+      - 'apps/api/**'
+      - 'pnpm-workspace.yaml'
+      - 'pnpm-lock.yaml'
+      - 'tsconfig.base.json'
+      - 'turbo.json'
+      - '.github/workflows/backend-validation.yml'
+
+env:
+  PNPM_CONFIG_VERIFY_DEPS_BEFORE_RUN: "false"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backend-validation-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: carta_api_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      API_PORT: '3000'
+      BETTER_AUTH_URL: http://localhost:3000
+      BETTER_AUTH_SECRET: ci-secret-value-that-is-long-enough-32
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.1.0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Install workspace dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build Sprindle and API
+        run: pnpm exec turbo run build --filter=@southneuhof/api
+
+      - name: Lint Sprindle and API
+        run: |
+          pnpm --filter @southneuhof/sprindle lint
+          pnpm --filter @southneuhof/api lint
+
+      - name: Type-check Sprindle and API
+        run: pnpm exec turbo run type-check --filter=@southneuhof/api --concurrency=1
+
+      - name: Configure the isolated API test database
+        run: |
+          cat > apps/api/.env.test <<'EOF'
+          DATABASE_URL=postgres://postgres:postgres@localhost:5432/carta_api_test
+          CARTA_DATABASE_PURPOSE=test
+          CARTA_TEST_DATABASE_NAME=carta_api_test
+          EOF
+
+      - name: Test Sprindle, including PostgreSQL resources
+        env:
+          DATABASE_URL: postgres://postgres:postgres@localhost:5432/carta_api_test
+        run: pnpm --filter @southneuhof/sprindle test
+
+      - name: Test API
+        run: pnpm --filter @southneuhof/api test

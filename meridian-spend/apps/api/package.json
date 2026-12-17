@@ -1,0 +1,64 @@
+{
+  "name": "@southneuhof/api",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "routes:build": "sprindle-routes-build . src/routes",
+    "contract:build": "node scripts/ensure-contract.mjs",
+    "dev": "tsx scripts/dev.ts",
+    "build": "pnpm run contract:build && tsx scripts/build-production.ts && tsc -p tsconfig.json --noEmit --singleThreaded --incremental --tsBuildInfoFile node_modules/.cache/tsc-api.tsbuildinfo",
+    "type-check": "pnpm run contract:build && tsc -p tsconfig.json --noEmit --singleThreaded --incremental --tsBuildInfoFile node_modules/.cache/tsc-api.tsbuildinfo",
+    "lint": "oxlint src scripts",
+    "test:prepare": "([ \"${CARTA_SKIP_ROUTES_BUILD:-}\" = 1 ] || node scripts/ensure-contract.mjs) && node --env-file-if-exists=.env --env-file=.env.test scripts/migrate.mjs --test",
+    "test": "pnpm run test:prepare && node --env-file-if-exists=.env --env-file=.env.test ./node_modules/vitest/vitest.mjs run",
+    "test:focused": "pnpm run test:prepare && sh -c 'if [ \"$1\" = \"--\" ]; then shift; fi; exec node --env-file-if-exists=.env --env-file=.env.test ./node_modules/vitest/vitest.mjs run \"$@\"' --",
+    "lint:focused": "sh -c 'if [ \"$1\" = \"--\" ]; then shift; fi; exec oxlint --quiet \"$@\"' --",
+    "test:lint-rules": "node ./node_modules/vitest/vitest.mjs run scripts/oxlint-plugin.spec.mjs",
+    "db:push": "drizzle-kit push",
+    "db:reset": "tsx --env-file-if-exists=.env scripts/reset-db.ts && pnpm run db:migrate",
+    "db:refresh": "pnpm run db:reset && pnpm run db:seed",
+    "db:reset:test": "node --env-file-if-exists=.env --env-file=.env.test --import tsx scripts/test-target.mjs --reset && pnpm run db:migrate:test",
+    "db:refresh:test": "pnpm run db:reset:test && node --env-file-if-exists=.env --env-file=.env.test --import tsx scripts/test-target.mjs --seed",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "node --env-file-if-exists=.env scripts/migrate.mjs",
+    "db:migrate:test": "node --env-file-if-exists=.env --env-file=.env.test scripts/migrate.mjs --test",
+    "db:seed": "tsx --env-file-if-exists=.env scripts/seed.ts",
+    "db:seed:test": "node --env-file-if-exists=.env --env-file=.env.test scripts/migrate.mjs --test && tsx --env-file-if-exists=.env --env-file=.env.test scripts/seed.ts",
+    "e2e:check": "node --env-file-if-exists=.env --env-file=.env.e2e scripts/test-target.mjs --e2e",
+    "e2e:reset": "pnpm run e2e:check && node --env-file-if-exists=.env --env-file=.env.e2e --import tsx scripts/reset-db.ts --e2e",
+    "e2e:migrate": "node --env-file-if-exists=.env --env-file=.env.e2e scripts/migrate.mjs --e2e",
+    "e2e:seed": "pnpm run e2e:check && node --env-file-if-exists=.env --env-file=.env.e2e --import tsx scripts/seed.ts --e2e",
+    "e2e:clear": "node --env-file=.env --env-file=.env.e2e --import tsx scripts/clear-e2e-storage.ts",
+    "e2e:prepare": "pnpm run e2e:reset && pnpm run e2e:migrate && pnpm run e2e:clear && pnpm run e2e:seed"
+  },
+  "exports": {
+    ".": "./src/app.ts",
+    "./app": "./src/app.ts"
+  },
+  "dependencies": {
+    "@better-auth/drizzle-adapter": "^1.6.23",
+    "@hono/node-server": "^2.0.6",
+    "@southneuhof/sprindle": "workspace:*",
+    "better-auth": "^1.6.23",
+    "drizzle-orm": "1.0.0-rc.4",
+    "hono": "^4.12.27",
+    "pg": "^8.22.0",
+    "zod": "^4.5.0"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@types/node": "^24.0.0",
+    "@types/pg": "^8.20.0",
+    "chokidar": "3.6.0",
+    "drizzle-kit": "1.0.0-rc.4",
+    "esbuild": "^0.25.12",
+    "oxlint": "1.79.0",
+    "tsx": "^4.22.4",
+    "typescript": "7.0.2",
+    "vitest": "^2.1.9"
+  }
+}

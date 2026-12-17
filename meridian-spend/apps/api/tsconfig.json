@@ -1,0 +1,16 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "strict": true,
+    "types": ["node"],
+    "module": "esnext",
+    "paths": {},
+    "rootDirs": [".", "./.sprindle/types"]
+  },
+  "include": [
+    ".sprindle/routes.ts",
+    "src/**/*",
+    "scripts/**/*",
+    "drizzle.config.ts"
+  ]
+}

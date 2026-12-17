@@ -1,0 +1,67 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+.pnpm-store
+.turbo
+.svelte-kit
+.DS_Store
+dist
+dist-tooling
+dist-types
+dist-ssr
+coverage
+.vscode-test/
+.sprindle*/
+.carta/
+*.tsbuildinfo
+*.local
+.env
+.env.test
+.env.e2e
+.expo/
+/cypress/videos/
+/cypress/screenshots/
+/apps/web/src/api/schema.d.ts
+/apps/web/src/api/meta.ts
+/apps/web/playwright-report/
+/apps/web/test-results/
+/apps/web/e2e/.auth/
+/plans/e2e-iteration/reports/
+/docs/out/screenshots/
+apps/mobile/.expo/
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+BaseCRUD (Classic).vue
+BaseCRUD (Postmodern).vue
+
+# Portable landing local provider overrides
+.local/
+
+# Asset storage
+/apps/landing-mjl/storage/_optimized/public/*
+/apps/landing-mjl/storage/private/*
+/apps/landing-mjl/storage/public/*
+/apps/landing-mjl/storage/temp/*
+
+# Private working state, never pushed upstream
+/advisor-plans/
+/.commandcode/
+/docs/superpowers/specs/
+apps/web/dist-demo
+.wrangler

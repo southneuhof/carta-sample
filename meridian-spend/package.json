@@ -1,0 +1,41 @@
+{
+  "name": "carta",
+  "private": true,
+  "version": "0.0.0",
+  "packageManager": "pnpm@12.1.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "turbo run dev --filter=@southneuhof/api --filter=@southneuhof/framework-web",
+    "dev:web": "pnpm --filter @southneuhof/framework-web dev",
+    "dev:api": "turbo run dev --filter=@southneuhof/api",
+    "build": "turbo run build --output-logs=errors-only --filter=!@southneuhof/carta-site",
+    "test": "pnpm run test:surface-architecture && turbo run test --output-logs=errors-only --filter=!@southneuhof/carta-site",
+    "catalog:generate": "node scripts/generate-framework-catalog.mjs",
+    "catalog:check": "node scripts/generate-framework-catalog.mjs --check",
+    "check:surface-architecture": "node scripts/check-surface-architecture.mjs && node scripts/generate-framework-catalog.mjs --check",
+    "test:surface-architecture": "node --test scripts/check-surface-architecture.test.mjs scripts/generate-framework-catalog.test.mjs && pnpm run check:surface-architecture",
+    "type-check": "turbo run type-check --concurrency=1 --output-logs=errors-only --filter=!@southneuhof/carta-site",
+    "lint": "turbo run lint --output-logs=errors-only",
+    "format": "pnpm --filter @southneuhof/framework-web format",
+    "packages:bootstrap": "node scripts/package-repos.mjs bootstrap",
+    "packages:pull": "node scripts/package-repos.mjs pull",
+    "packages:push": "node scripts/package-repos.mjs push",
+    "packages:status": "node scripts/package-repos.mjs status",
+    "carta:update": "pnpm packages:pull && pnpm install && pnpm type-check && pnpm test",
+    "push:all": "node scripts/package-repos.mjs push-all",
+    "skills:add": "sh -c 'npx skills@latest add southneuhof/skills --skill \"$1\"' --",
+    "skills:update": "npx skills update",
+    "verify:ui": "node scripts/verify-ui.mjs",
+    "verify:module": "node scripts/verify-module.mjs",
+    "module:sync": "node scripts/module-sync.mjs",
+    "test:module-tooling": "node --test scripts/*.test.mjs",
+    "setup:local": "node scripts/local-environment.mjs setup",
+    "module:preflight": "node scripts/local-environment.mjs preflight"
+  },
+  "devDependencies": {
+    "turbo": "^2.10.12",
+    "typescript": "7.0.2"
+  }
+}
