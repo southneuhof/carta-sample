@@ -34,6 +34,9 @@ async function switchAccount(value: string | number) {
     switching.value = false
   }
 }
+function openDemos() {
+  window.location.href = 'https://carta.southneuhof.tech/docs/demos/'
+}
 </script>
 
 <template>
@@ -85,6 +88,11 @@ async function switchAccount(value: string | number) {
       <MenuItem @select="colorPreference.toggle()">
         Theme
         <template #leading><Icon :name="colorPreference.value === 'dark' ? 'sun' : 'moon'" /></template>
+      </MenuItem>
+      <MenuSeparator />
+      <MenuItem @select="openDemos">
+        See other demos
+        <template #leading><Icon name="external-link" /></template>
       </MenuItem>
     </MenuContent>
   </Menu>
