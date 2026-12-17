@@ -10,6 +10,7 @@
     "test:unit": "node scripts/sync-api-contract.mjs && node scripts/generate-route-types.mjs && NODE_ENV=test vitest run --root src/",
     "test:focused": "node scripts/sync-api-contract.mjs && node scripts/generate-route-types.mjs && sh -c 'shift; NODE_ENV=test exec vitest run --root src/ \"$@\"' --",
     "build-only": "vite build",
+    "build:demo": "pnpm run api:sync && vite build --config vite.demo.config.ts",
     "api:sync": "node scripts/sync-api-contract.mjs",
     "routes:generate": "node scripts/sync-api-contract.mjs && node scripts/generate-route-types.mjs",
     "type-check": "node scripts/type-check.mjs",
@@ -39,6 +40,7 @@
     "zod": "^4.5.0"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
     "@playwright/test": "^1.62.0",
     "@tailwindcss/vite": "^4.3.5",
     "@types/jsdom": "^20.0.1",
