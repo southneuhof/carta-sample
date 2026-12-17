@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { DEMO_ACCOUNTS, demoReset, demoSignIn } from './runtime'
-import { closeDb } from './shims/db'
+import { DEMO_ACCOUNTS, demoReset, demoSwitchPersona } from './runtime'
 
 const expanded = ref(false)
 const busy = ref(false)
@@ -10,13 +9,12 @@ const statusText = ref('')
 async function switchAccount(email: string) {
   if (busy.value) return
   busy.value = true
-  statusText.value = `Signing in as ${email}...`
+  statusText.value = `Switching to ${email}...`
   try {
-    await demoSignIn(email)
-    await closeDb()
+    await demoSwitchPersona(email)
     window.location.href = '/'
   } catch (error) {
-    statusText.value = error instanceof Error ? error.message : 'Sign-in failed.'
+    statusText.value = error instanceof Error ? error.message : 'Switch failed.'
     busy.value = false
   }
 }
@@ -52,7 +50,7 @@ async function resetAll() {
         </button>
       </div>
       <p class="mb-3 text-[11px] leading-relaxed text-neutral-600 dark:text-neutral-400">
-        Running real PostgreSQL in your browser via PGlite. All changes stay local to this tab.
+        Running real PostgreSQL in your browser via PGlite. Auth is turned off for demo access, and all changes stay local to this tab.
       </p>
       <div class="mb-2 text-[11px] font-medium text-neutral-500 dark:text-neutral-400">Switch persona</div>
       <div class="mb-3 grid grid-cols-2 gap-1.5">

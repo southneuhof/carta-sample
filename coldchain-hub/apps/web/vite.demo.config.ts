@@ -28,6 +28,8 @@ const mainTsPath = fileURLToPath(new URL('./src/main.ts', import.meta.url))
 const demoMainPath = fileURLToPath(new URL('./src/demo/demo-main.ts', import.meta.url))
 const apiDbPath = fileURLToPath(new URL('../api/src/db.ts', import.meta.url))
 const demoDbPath = fileURLToPath(new URL('./src/demo/shims/db.ts', import.meta.url))
+const apiAuthPath = fileURLToPath(new URL('../api/src/routes/auth/auth.ts', import.meta.url))
+const demoAuthPath = fileURLToPath(new URL('./src/demo/shims/auth.ts', import.meta.url))
 
 const aliasApiDb: Plugin = {
   name: 'carta:demo-db-alias',
@@ -35,16 +37,22 @@ const aliasApiDb: Plugin = {
   resolveId(source, importer) {
     if (source === '/src/main.ts' || source === mainTsPath) return demoMainPath
     if (!importer) return null
+    if (source === 'drizzle-orm') return fileURLToPath(new URL('../api/node_modules/drizzle-orm/index.js', import.meta.url))
     if (source === 'drizzle-orm/pglite') return fileURLToPath(new URL('../api/node_modules/drizzle-orm/pglite/index.js', import.meta.url))
-    if (source === '@better-auth/utils/password') return fileURLToPath(new URL('./src/demo/shims/demo-password.ts', import.meta.url))
     if (source === 'node:crypto' || source === 'crypto') return fileURLToPath(new URL('./src/demo/shims/node-crypto.ts', import.meta.url))
     if (source === 'node:async_hooks' || source === 'async_hooks') return fileURLToPath(new URL('./src/demo/shims/node-async-hooks.ts', import.meta.url))
     if (source === 'node:url' || source === 'url') return fileURLToPath(new URL('./src/demo/shims/node-url.ts', import.meta.url))
-    if (source === '../src/db' || source === './db' || source === '../../db' || source === '../../../db' || source === '../../../../db' || source === '../../../../../db') {
-      const normalized = importer.replace(/\\/g, '/')
-      if (normalized.includes('/apps/api/')) return demoDbPath
+    const normalized = importer.replace(/\\/g, '/')
+    if (normalized.includes('/apps/api/')) {
+      if (source === '../src/db' || source === './db' || source === '../../db' || source === '../../../db' || source === '../../../../db' || source === '../../../../../db') {
+        return demoDbPath
+      }
+      if (source === './auth/auth' || source === '../auth/auth' || source === '../../auth/auth' || source === '../../../auth/auth' || source === '../../../../auth/auth' || source === '../src/routes/auth/auth') {
+        return demoAuthPath
+      }
     }
     if (source === apiDbPath) return demoDbPath
+    if (source === apiAuthPath) return demoAuthPath
     return null
   },
 }
