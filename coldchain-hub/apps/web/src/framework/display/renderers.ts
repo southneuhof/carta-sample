@@ -1,5 +1,5 @@
-import { defineComponent, h, type PropType, type VNode } from 'vue'
-import { FileComponent, ImagePreviewMulti, StatusChip, type AssetValue, type StatusChipColor, type StatusChipOption, type StatusChipVariant } from '@southneuhof/loom'
+import { defineAsyncComponent, defineComponent, h, type PropType, type VNode } from 'vue'
+import { StatusChip, type StatusChipColor, type StatusChipOption, type StatusChipVariant } from '@southneuhof/loom'
 import type { DisplayRendererRegistriesInput } from '@southneuhof/loom/renderers'
 
 const chipRenderer = defineComponent({
@@ -13,33 +13,15 @@ const chipRenderer = defineComponent({
   },
 })
 
-const imageRenderer = defineComponent({
-  name: 'AppDisplayImageRenderer',
-  props: { value: { type: null, default: undefined } },
-  setup(props) {
-    return () => {
-      if (props.value == null || (Array.isArray(props.value) && props.value.length === 0)) return h('span', '-')
-      const values = Array.isArray(props.value) ? props.value : [props.value]
-      return h(ImagePreviewMulti, { assets: values as AssetValue[], disableControls: true })
-    }
-  },
-})
+const imageRenderer = defineAsyncComponent({
+  loader: () => import('./media').then((module) => module.imageRenderer),
+  suspensible: false,
+}) as unknown as (typeof import('./media'))['imageRenderer']
 
-const fileRenderer = defineComponent({
-  name: 'AppDisplayFileRenderer',
-  props: { value: { type: null, default: undefined } },
-  setup(props) {
-    return () => {
-      if (props.value == null || (Array.isArray(props.value) && props.value.length === 0)) return h('span', '-')
-      const files = Array.isArray(props.value) ? props.value : [props.value]
-      return h(
-        'div',
-        { class: 'flex flex-col gap-1' },
-        files.map((file, index) => h(FileComponent, { key: index, asset: file as AssetValue, style: 'link' }))
-      )
-    }
-  },
-})
+const fileRenderer = defineAsyncComponent({
+  loader: () => import('./media').then((module) => module.fileRenderer),
+  suspensible: false,
+}) as unknown as (typeof import('./media'))['fileRenderer']
 
 const tagsRenderer = defineComponent({
   name: 'AppDisplayTagsRenderer',

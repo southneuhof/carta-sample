@@ -23,6 +23,12 @@ function isActiveRoute(entry: VisibleNavigationRoute) {
   return route.name === entry.name || current.value?.entry === entry
 }
 
+function measureGroup(element: Element) {
+  const group = element as HTMLElement
+  const content = group.firstElementChild
+  if (content) group.style.setProperty('--sidebar-group-height', `${content.getBoundingClientRect().height}px`)
+}
+
 watch(
   navigation,
   (modules) => {
@@ -55,9 +61,14 @@ watch(
             <span class="min-w-0 flex-1 truncate text-left">{{ module.title }}</span>
             <template #trailing><Icon :name="openGroups.has(module.name) ? 'arrow-up-s' : 'arrow-down-s'" /></template>
           </Button>
-          <div v-if="openGroups.has(module.name)" :id="`sidebar-group-${module.name}`" class="mt-1 space-y-1">
-            <NavigationLink v-for="entry in module.routes" :key="entry.name" :entry="entry" :active="isActiveRoute(entry)" class="ml-3 w-[calc(100%-0.75rem)]" />
-          </div>
+          <Transition name="sidebar-collapse" @enter="measureGroup" @before-leave="measureGroup">
+            <div v-if="openGroups.has(module.name)" :id="`sidebar-group-${module.name}`" class="overflow-hidden">
+              <div class="space-y-1">
+                <div class="h-1"></div>
+                <NavigationLink v-for="entry in module.routes" :key="entry.name" :entry="entry" :active="isActiveRoute(entry)" class="ml-3 w-[calc(100%-0.75rem)]" />
+              </div>
+            </div>
+          </Transition>
         </template>
       </section>
     </nav>
@@ -66,3 +77,27 @@ watch(
     </div>
   </aside>
 </template>
+
+<style scoped>
+.sidebar-collapse-enter-active,
+.sidebar-collapse-leave-active {
+  transition: height 120ms ease-in-out;
+}
+
+.sidebar-collapse-enter-to,
+.sidebar-collapse-leave-from {
+  height: var(--sidebar-group-height);
+}
+
+.sidebar-collapse-enter-from,
+.sidebar-collapse-leave-to {
+  height: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-collapse-enter-active,
+  .sidebar-collapse-leave-active {
+    transition: none;
+  }
+}
+</style>

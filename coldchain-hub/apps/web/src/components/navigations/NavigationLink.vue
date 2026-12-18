@@ -17,7 +17,7 @@ const route = useRoute()
       :variant="active ? 'tonal' : 'text'"
       :size="mobile ? 'md' : undefined"
       v-bind="{ ...$attrs, 'aria-current': active ? (route.name === entry.name ? 'page' : 'location') : undefined }"
-      class="justify-start"
+      class="navigation-link justify-start"
       @click="
         (event) => {
           void navigate(event)
@@ -31,3 +31,27 @@ const route = useRoute()
     </Button>
   </RouterLink>
 </template>
+
+<style>
+@property --navigation-link-bg {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
+.navigation-link {
+  --navigation-link-bg: transparent;
+  background-color: var(--navigation-link-bg);
+  transition:
+    border-radius var(--m3-action-spatial),
+    padding-inline var(--m3-action-spatial),
+    --navigation-link-bg var(--m3-action-effects),
+    border-color var(--m3-action-effects),
+    color var(--m3-action-effects),
+    box-shadow var(--m3-action-effects);
+}
+
+.navigation-link[data-variant='tonal'] {
+  --navigation-link-bg: var(--md-sys-color-secondary-container);
+}
+</style>

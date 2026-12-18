@@ -1,5 +1,5 @@
 <script setup lang="ts" generic="TRecord extends object = Record<string, unknown>, TQuery extends object = Record<string, unknown>, TFilterInput extends object = Partial<TQuery>, TContext extends object = Readonly<Record<string, unknown>>, TId extends RecordIdentity = RecordIdentity, TFilterOutput extends Partial<TQuery> = Partial<TQuery>">
-import { computed, h, watch, type FunctionalComponent } from 'vue'
+import { computed, defineAsyncComponent, h, watch, type FunctionalComponent } from 'vue'
 import { useRouter } from 'vue-router'
 import { createReusableTemplate } from '@vueuse/core'
 import { Button, Card, IconButton, Menu, MenuContent, MenuItem, MenuTrigger } from '@southneuhof/loom-m3-vue'
@@ -10,7 +10,6 @@ import { resolveDisplayFields } from '../../display/resolveDisplay'
 import { collectExportRows } from '../../exports/collectRows'
 import type { ExportControls } from '../../exports/contracts'
 import { createExportSnapshot, mergeReportConfiguration } from '../../exports/document'
-import ExportPreview from '../../exports/ExportPreview.vue'
 import { useExport } from '../../exports/useExport'
 import { stableToken, type QueryValues } from '../../query/client'
 import { resolveIdentity, resourceFields, sourceScope } from '../../resources/define'
@@ -25,11 +24,13 @@ import SearchBox from '../inputs/SearchBox.vue'
 import type { ListViewActions, ListViewDeleteState, ListViewProps, ListViewSlotActions, RouteTarget } from './contracts'
 import DeleteConfirmation from './DeleteConfirmation.vue'
 import ListColumnsDialog from './ListColumnsDialog.vue'
-import ListFilterPopover from './ListFilterPopover.vue'
 import PageHeader from './PageHeader.vue'
 import { withCurrentQuery } from './routeQuery'
 import { useDeleteAction } from './useDeleteAction'
 import { useListFilters, type FilterSlotProps } from './useListFilters'
+
+const ExportPreview = defineAsyncComponent({ loader: () => import('../../exports/ExportPreview.vue'), suspensible: false })
+const ListFilterPopover = defineAsyncComponent({ loader: () => import('./ListFilterPopover.vue'), suspensible: false })
 
 const props = withDefaults(defineProps<ListViewProps<TRecord, TQuery, TFilterInput, TContext, TId, TFilterOutput>>(), { columnControls: undefined, createRoute: undefined, detailRoute: undefined, updateRoute: undefined, export: undefined })
 const emit = defineEmits<{ (event: 'update:query', query: QueryValues): void; (event: 'export-error', error: unknown): void; (event: 'update:expandedKeys', keys: readonly string[]): void; (event: 'row-reorder', payload: RowReorderPayload<TRecord>): void }>()
@@ -252,5 +253,5 @@ const customActions = computed<ListViewSlotActions<TRecord>>(() => ({
       <footer v-if="$slots.footer" :class="props.bodyVariant === 'plain' ? 'pt-2' : 'border-t border-outline-variant px-5 py-3'"><slot name="footer" :export-controls="exportControls" /></footer>
     </component>
   </section>
-  <ExportPreview :state="exportState" :output-formats="['xlsx']" />
+  <ExportPreview v-if="exportState.open.value || exportState.snapshot.value" :state="exportState" :output-formats="['xlsx']" />
 </template>

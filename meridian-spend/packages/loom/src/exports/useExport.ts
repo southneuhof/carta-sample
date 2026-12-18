@@ -43,8 +43,32 @@ export function useExport<TSnapshot extends { document: ExportDocument }>(option
     renderDocument.value = true
     await nextTick()
     signal.throwIfAborted()
-    if (!target.value) throw new Error('[loom] Export template is not ready.')
-    return target.value
+    if (target.value) return target.value
+    return new Promise<HTMLElement>((resolve, reject) => {
+      const cleanup = () => {
+        stop()
+        signal.removeEventListener('abort', onAbort)
+        clearTimeout(timer)
+      }
+      const onAbort = () => {
+        cleanup()
+        reject(signal.reason ?? new DOMException('Aborted', 'AbortError'))
+      }
+      const timer = setTimeout(() => {
+        cleanup()
+        reject(new Error('[loom] Export template is not ready.'))
+      }, 10000)
+      const stop = watch(
+        target,
+        el => {
+          if (!el) return
+          cleanup()
+          resolve(el)
+        },
+        { flush: 'post' },
+      )
+      signal.addEventListener('abort', onAbort, { once: true })
+    })
   }
   function run(operation: (signal: AbortSignal) => Promise<void> | void): Promise<void> {
     if (!available.value) return Promise.resolve()

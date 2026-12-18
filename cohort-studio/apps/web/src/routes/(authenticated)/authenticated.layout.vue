@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import { defineAsyncComponent } from 'vue'
-import { breakpointsTailwind, useBreakpoints } from '@vueuse/core'
+import { defineAsyncComponent, onBeforeUnmount, onMounted, ref } from 'vue'
 import Sidebar from '@/components/navigations/sidebar/rail/Sidebar.vue'
 import AppRouterView from '@/components/routing/AppRouterView.vue'
 import GlobalToolbar from '@/components/navigations/GlobalToolbar.vue'
@@ -10,7 +9,13 @@ const MobileNavigation = defineAsyncComponent({
   loader: () => import('@/components/navigations/MobileNavigation.vue'),
   suspensible: false,
 })
-const wide = useBreakpoints(breakpointsTailwind).greaterOrEqual('lg')
+const query = typeof window !== 'undefined' && typeof window.matchMedia === 'function' ? window.matchMedia('(min-width: 1024px)') : undefined
+const wide = ref(query ? query.matches : true)
+function onMediaChange(event: MediaQueryListEvent) {
+  wide.value = event.matches
+}
+onMounted(() => query?.addEventListener('change', onMediaChange))
+onBeforeUnmount(() => query?.removeEventListener('change', onMediaChange))
 </script>
 
 <template>

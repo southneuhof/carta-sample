@@ -120,6 +120,7 @@ export default defineConfig(async () => {
     resolve: {
       dedupe: ['vue', 'vue-router', 'drizzle-orm', 'zod'],
       alias: [
+        { find: /^vue$/, replacement: 'vue/dist/vue.runtime.esm-bundler.js' },
         { find: /^exceljs$/, replacement: 'exceljs/dist/exceljs.bare.min.js' },
         { find: '@', replacement: fileURLToPath(new URL('./src', import.meta.url)) },
       ],
